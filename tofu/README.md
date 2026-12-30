@@ -1,7 +1,7 @@
 # tofu/
 
 AWS resources this app owns, applied by **Terrakube** (workspace
-`sdk-ai-boilerplate`, folder `tofu`, OpenTofu). Same layout as sdk-toycoon's `tofu/`,
+`the_daily_type`, folder `tofu`, OpenTofu). Same layout as sdk-toycoon's `tofu/`,
 extended to a map of services because one repo can run several.
 
 Until now these lived in `infra-terraform`: the buckets in the `s3_buckets`
