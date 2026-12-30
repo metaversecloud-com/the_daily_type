@@ -7,7 +7,7 @@ terraform {
     organization = "topia-mgmt"
 
     workspaces {
-      name = "sdk-ai-boilerplate" # CHANGE ME: the repo name
+      name = "the_daily_type"
     }
   }
 }

@@ -1,7 +1,7 @@
 variable "app_name" {
   description = "Repository name. Used for tags and for the STS session name on every assumed role."
   type        = string
-  default     = "sdk-ai-boilerplate" # CHANGE ME: the repo name
+  default     = "the_daily_type"
 }
 
 variable "region" {
