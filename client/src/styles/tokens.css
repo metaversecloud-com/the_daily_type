@@ -1,28 +1,84 @@
-/*
- * App design tokens.
- *
- * Define brand colors, surfaces, gradients, shadows, etc. as CSS custom
- * properties here. Consume them in `components.css` and in JSX inline-style
- * `style={{ ... }}` only for genuinely dynamic values. Don't hard-code hex
- * values inside individual component classes.
- *
- * Use an app-specific prefix on every variable name (e.g. `--er-cyan` for the
- * escape-room app, `--kr-primary` for kitchen-rush) so tokens are obviously
- * project-scoped and won't collide with anything from the SDK or Tailwind.
- *
- * Example:
- *
- *   :root {
- *     --app-primary: #2563eb;
- *     --app-bg-card: #ffffff;
- *     --app-grad-hero: linear-gradient(135deg, #60a5fa, #2563eb);
- *     --app-shadow-card: 0 6px 14px rgba(15, 23, 42, 0.08);
- *   }
- */
+/* The Daily Type: newsprint and ink, with one accent color per level. */
+:root {
+  --tg-paper: #f7f4ef;
+  --tg-ink: #111111;
+  --tg-ink-soft: #444444;
+  --tg-upcoming: #5e5e5e;
+  --tg-rule: #c9c4b8;
+  --tg-yellow: #ffe600;
+  --tg-correct: #00602b;
+  --tg-wrong: #a3003f;
+  --tg-wrong-bg: #ffc0cb;
+  --tg-focus: #7b2fbe;
 
-/* Re-add the box-sizing reset that Tailwind's preflight used to provide. */
+  --tg-easy: #87ceeb;
+  --tg-medium: #ffa07a;
+  --tg-hard: #c4a1ff;
+  --tg-accent: var(--tg-easy);
+
+  --tg-serif: "Playfair Display", Georgia, serif;
+  --tg-sans: "Space Grotesk", system-ui, sans-serif;
+  --tg-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--tg-paper);
+  color: var(--tg-ink);
+  font-family: var(--tg-sans);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--tg-serif);
+  font-weight: 800;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-size: 28px;
+}
+
+h3 {
+  font-size: 22px;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
 }

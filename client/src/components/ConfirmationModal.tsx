@@ -1,50 +1,55 @@
-import { useState } from "react";
+import { KeyboardEvent, useEffect, useRef } from "react";
 
 export const ConfirmationModal = ({
   title,
   message,
-  handleOnConfirm,
-  handleToggleShowConfirmationModal,
+  confirmLabel,
+  onConfirm,
+  onClose,
 }: {
   title: string;
   message: string;
-  handleOnConfirm: () => void;
-  handleToggleShowConfirmationModal: () => void;
+  confirmLabel: string;
+  onConfirm: () => void;
+  onClose: () => void;
 }) => {
-  const [areButtonsDisabled, setAreButtonsDisabled] = useState(false);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const confirmRef = useRef<HTMLButtonElement>(null);
 
-  const onConfirm = () => {
-    setAreButtonsDisabled(true);
-    handleOnConfirm();
-    handleToggleShowConfirmationModal();
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    cancelRef.current?.focus();
+    return () => opener?.focus();
+  }, []);
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") onClose();
+    if (event.key === "Tab") {
+      // Two buttons, so Tab in either direction moves to the other one.
+      event.preventDefault();
+      (document.activeElement === cancelRef.current ? confirmRef : cancelRef).current?.focus();
+    }
   };
 
   return (
-    <div className="modal-container">
-      <div className="modal">
-        <div className="modal-header flex gap-2 grid-cols-2">
-          <h4 className="flex-grow text-left">{title}</h4>
-          <a
-            className="pt-2 cursor-pointer"
-            onClick={handleToggleShowConfirmationModal}
-            aria-label="Close"
-            title="Close"
-          >
-            <img src="https://sdk-style.s3.amazonaws.com/icons/x.svg" alt="" aria-hidden="true" />
-          </a>
-        </div>
-        <p>{message}</p>
-        <div className="actions">
-          <button
-            id="close"
-            className="btn btn-outline"
-            onClick={handleToggleShowConfirmationModal}
-            disabled={areButtonsDisabled}
-          >
-            No
+    <div
+      className="tg-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmation-title"
+      aria-describedby="confirmation-message"
+      onClick={onClose}
+      onKeyDown={handleKeyDown}
+    >
+      <div className="tg-dialog" onClick={(event) => event.stopPropagation()}>
+        <h2 id="confirmation-title">{title}</h2>
+        <p id="confirmation-message">{message}</p>
+        <div className="tg-actions">
+          <button ref={cancelRef} type="button" className="tg-btn" onClick={onClose}>
+            Cancel
           </button>
-          <button className="btn btn-danger-outline" onClick={onConfirm} disabled={areButtonsDisabled}>
-            Yes
+          <button ref={confirmRef} type="button" className="tg-btn tg-btn-primary" onClick={onConfirm}>
+            {confirmLabel}
           </button>
         </div>
       </div>

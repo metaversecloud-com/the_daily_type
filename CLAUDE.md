@@ -43,4 +43,7 @@ Stop. Propose a minimal stub, list assumptions, ask one concise question. If no 
 
 ## App-specific context
 
-When forking this boilerplate into a new app, replace this section with anything specific to your app (game mechanics, required dropped-asset unique names, ecosystem badge names, etc.). Everything else stays in `.ai/`.
+This app is **The Daily Type**, a typing game. See [`README.md`](README.md) for gameplay, asset setup and the API.
+
+- The app has its own design in `client/src/styles` and does not load the Topia SDK stylesheet, so the SDK class rules in `.ai/style-guide.md` do not apply.
+- `client/src/components/PageContainer.tsx` was changed for this app with the owner's permission.

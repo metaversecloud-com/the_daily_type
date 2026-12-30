@@ -1,53 +1,31 @@
-import { VisitorInterface } from "@rtsdk/topia";
+import { User, VisitorInterface } from "@rtsdk/topia";
 import { Visitor } from "./topiaInit.js";
 import { Credentials } from "../types/index.js";
 import { standardizeError } from "./standardizeError.js";
-import { VisitorDataObjectType } from "@shared/types/VisitorData.js";
 
-export const getVisitor = async (credentials: Credentials, shouldGetVisitorDetails = false) => {
+/**
+ * Fetches the visitor making the request. This app keeps no visitor data (best scores live on the key asset),
+ * so there is no visitor data object to initialize.
+ */
+export const getVisitor = async (credentials: Credentials) => {
   try {
-    const { sceneDropId, urlSlug, visitorId } = credentials;
+    const { urlSlug, visitorId } = credentials;
 
-    let visitor: VisitorInterface;
-    if (shouldGetVisitorDetails) visitor = await Visitor.get(visitorId, urlSlug, { credentials });
-    else visitor = await Visitor.create(visitorId, urlSlug, { credentials });
-
+    const visitor = (await Visitor.get(visitorId, urlSlug, { credentials })) as VisitorInterface &
+      Pick<User, "profileId">;
     if (!visitor) throw "Not in world";
 
-    const dataObject = (await visitor.fetchDataObject()) as VisitorDataObjectType;
+    // Prefer Topia's record of who this is over the values in the query string.
+    const profileId = visitor.profileId || credentials.profileId;
+    const displayName = visitor.displayName || credentials.displayName || visitor.username || "Player";
 
-    const lockId = `${sceneDropId}-${new Date(Math.round(new Date().getTime() / 60000) * 60000)}`;
-    if (!dataObject) {
-      await visitor.setDataObject(
-        {
-          [`${urlSlug}-${sceneDropId}`]: { dateStarted: new Date().getTime() },
-        },
-        { lock: { lockId, releaseLock: true } },
-      );
-    } else if (!dataObject[`${urlSlug}-${sceneDropId}`]) {
-      await visitor.updateDataObject(
-        { [`${urlSlug}-${sceneDropId}`]: { dateStarted: new Date().getTime() } },
-        { lock: { lockId, releaseLock: true } },
-      );
-    }
-
-    await visitor.fetchInventoryItems();
-    let visitorInventory: { [key: string]: { id: string; icon: string; name: string } } = {};
-
-    for (const visitorItem of visitor.inventoryItems) {
-      const { id, status, item } = visitorItem;
-      const { name, type, image_url = "" } = item || {};
-
-      if (status === "ACTIVE" && type === "BADGE") {
-        visitorInventory[name] = {
-          id,
-          icon: image_url,
-          name,
-        };
-      }
-    }
-
-    return { visitor, visitorInventory };
+    return {
+      visitor,
+      displayName,
+      isAdmin: visitor.isAdmin ?? false,
+      // Used inside a data object path, so anything that could change the path is treated as "no profile".
+      profileId: profileId && /^[\w-]+$/.test(profileId) ? profileId : undefined,
+    };
   } catch (error) {
     throw standardizeError(error);
   }

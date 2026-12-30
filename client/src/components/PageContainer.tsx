@@ -6,14 +6,20 @@ import { AdminView, AdminIconButton, Loading } from "@/components";
 // context
 import { GlobalStateContext } from "@context/GlobalContext";
 
+/** setErrorMessage stores errors as `Error: "message"`; players only need the message. */
+const toReadableError = (error: string) => error.replace(/^Error: "?|"$/g, "").replace(/\\"/g, '"');
+
 export const PageContainer = ({
   children,
+  hideHeader,
   isLoading,
   headerText,
 }: {
   children: ReactNode;
+  /** Leaves out the masthead and settings, so nothing competes with the typing. */
+  hideHeader?: boolean;
   isLoading: boolean;
-  headerText?: string;
+  headerText: string;
 }) => {
   const { error, isAdmin } = useContext(GlobalStateContext);
   const [showSettings, setShowSettings] = useState(false);
@@ -21,18 +27,22 @@ export const PageContainer = ({
   if (isLoading) return <Loading />;
 
   return (
-    <div className="p-2 mb-28 min-h-[100vh]">
-      {isAdmin && (
-        <AdminIconButton setShowSettings={() => setShowSettings(!showSettings)} showSettings={showSettings} />
+    <main className="tg-page">
+      {hideHeader ? (
+        <h1 className="tg-sr-only">{headerText}</h1>
+      ) : (
+        <header className="tg-nameplate">
+          <h1>{headerText}</h1>
+          {isAdmin && <AdminIconButton setShowSettings={setShowSettings} showSettings={showSettings} />}
+        </header>
       )}
-      {headerText && (
-        <div className="pb-3">
-          <h2>{headerText}</h2>
-        </div>
+      {error && (
+        <p className="tg-error" role="alert">
+          {toReadableError(error)}
+        </p>
       )}
-      {showSettings ? <AdminView /> : children}
-      {error && <p className="p3 pt-10 text-center text-error">{error}</p>}
-    </div>
+      {showSettings && !hideHeader ? <AdminView /> : children}
+    </main>
   );
 };
 
