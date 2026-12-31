@@ -4,5 +4,8 @@ export * from "./errorHandler.js";
 export * from "./getCredentials.js";
 export * from "./getVersion.js";
 export * from "./getVisitor.js";
+export * from "./leaderboard.js";
+export * from "./roundToken.js";
 export * from "./standardizeError.js";
+export * from "./stories.js";
 export * from "./topiaInit.js";

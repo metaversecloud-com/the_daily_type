@@ -11,9 +11,11 @@ const globalReducer = (state: InitialState, action: ActionType) => {
     case SET_GAME_STATE:
       return {
         ...state,
-        isAdmin: payload.isAdmin,
-        visitorData: payload.visitorData,
-        droppedAsset: payload.droppedAsset,
+        // Some routes only return part of the state, so keep whatever they leave out.
+        isAdmin: payload.isAdmin ?? state.isAdmin,
+        seconds: payload.seconds ?? state.seconds,
+        leaderboards: payload.leaderboards ?? state.leaderboards,
+        customStories: payload.customStories ?? state.customStories,
         error: "",
       };
     case SET_ERROR:

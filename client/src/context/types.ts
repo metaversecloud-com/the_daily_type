@@ -1,5 +1,4 @@
-import { DroppedAssetInterface } from "@rtsdk/topia";
-import { VisitorDataObjectType } from "@shared/types/VisitorData";
+import { GameState } from "@shared/types/TypingGame";
 
 export const SET_HAS_INTERACTIVE_PARAMS = "SET_HAS_INTERACTIVE_PARAMS";
 export const SET_GAME_STATE = "SET_GAME_STATE";
@@ -19,12 +18,9 @@ export type InteractiveParams = {
   visitorId: string;
 };
 
-export interface InitialState {
-  isAdmin?: boolean;
+export interface InitialState extends Partial<GameState> {
   error?: string;
   hasInteractiveParams?: boolean;
-  visitorData?: VisitorDataObjectType;
-  droppedAsset?: DroppedAssetInterface;
 }
 
 export type ActionType = {

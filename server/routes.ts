@@ -1,5 +1,12 @@
 import express from "express";
-import { handleGetGameState } from "./controllers/index.js";
+import {
+  handleCompleteRound,
+  handleGetGameState,
+  handleResetLeaderboard,
+  handleStartRound,
+  handleUpdateSettings,
+  handleUpdateStories,
+} from "./controllers/index.js";
 import { getVersion } from "@utils/getVersion.js";
 
 const router = express.Router();
@@ -26,5 +33,12 @@ router.get("/system/health", (req, res) => {
 });
 
 router.get("/game-state", handleGetGameState);
+router.post("/rounds", handleStartRound);
+router.post("/rounds/complete", handleCompleteRound);
+
+// Admin only
+router.put("/admin/settings", handleUpdateSettings);
+router.put("/admin/stories", handleUpdateStories);
+router.post("/admin/reset-leaderboard", handleResetLeaderboard);
 
 export default router;

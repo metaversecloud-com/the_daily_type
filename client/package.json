@@ -1,5 +1,5 @@
 {
-  "name": "@sdk-ai-boilerplate/client",
+  "name": "@the_daily_type/client",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,6 +11,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/playfair-display": "^6.0.2",
+    "@fontsource/space-grotesk": "^6.0.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^7.18.5"

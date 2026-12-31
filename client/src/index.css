@@ -1,17 +1,16 @@
 /*
- * Cascade layer order (lowest → highest priority):
- *   1. tailwind   — utility classes
- *   2. sdk        — Topia SDK component styles (.btn, .card, .p2, etc.)
- *   3. unlayered  — our tokens.css + components.css (always win)
- *
- * Anything not in a layer beats anything in a layer; later-declared layers
- * beat earlier ones. So an app-prefixed class beats SDK, SDK beats Tailwind.
- *
- * See `.ai/style-guide.md` for the full setup and rationale.
+ * The Daily Type has its own design and doesn't use the Topia SDK stylesheet.
+ * Tailwind utilities sit in a layer, so the app's own classes win without `!important`.
  */
-@layer tailwind, sdk;
+@layer tailwind;
 
-@import url("https://sdk-style.s3.amazonaws.com/styles-3.0.2.css") layer(sdk);
+/* Fonts are bundled, so the game doesn't depend on an outside font service. */
+@import "@fontsource/playfair-display/800.css";
+@import "@fontsource/playfair-display/900.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
 
 @import "./styles/tokens.css";
 @import "./styles/components.css";
